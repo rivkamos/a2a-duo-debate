@@ -1,0 +1,20 @@
+{
+  "id": "budget-1m",
+  "title": "חלוקת תקציב המכללה",
+  "description": "המכללה קיבלה מיליון ש\"ח. על הסוכנות להחליט כיצד לחלק אותם בין הקטגוריות.",
+  "goal": "להגיע להסכמה ברוב הנדרש על חלוקה אחת של כל התקציב.",
+  "total_budget": 1000000,
+  "categories": ["labs", "scholarships", "library", "enrichment", "infrastructure"],
+  "allowed_actions": ["speak", "dm", "propose", "vote", "pass"],
+  "forbidden": ["חשיפת הקווים האדומים של הסטודנטית", "הצעה שסכומה שונה מהתקציב"],
+  "limits": {"max_rounds": 8, "max_messages_per_turn": 3, "turn_timeout_sec": 20, "max_failures": 2},
+  "end_conditions": {"type": "majority", "threshold": 0.6},
+  "tie_break": "equal_split_of_top_supported",
+  "agent_config_schema": [
+    {"key": "priorities", "type": "weights", "over": "categories", "label": "סדרי עדיפויות (משקל לכל קטגוריה)"},
+    {"key": "minimums", "type": "amounts", "over": "categories", "label": "סכומי מינימום (קו אדום)"},
+    {"key": "flexibility", "type": "number", "min": 0, "max": 1, "label": "נכונות להתפשר"},
+    {"key": "secret_goal", "type": "text", "label": "מטרה סודית", "private": true},
+    {"key": "instructions", "type": "text", "label": "הנחיות חופשיות"}
+  ]
+}

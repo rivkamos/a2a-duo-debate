@@ -1,0 +1,12 @@
+<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8"><meta name=viewport content="width=device-width"><title>A2A Agent Arena</title>
+<style>body{font-family:system-ui;max-width:640px;margin:40px auto;padding:0 16px;background:#f6f7fb}.c{background:#fff;border-radius:10px;padding:16px;margin:14px 0;box-shadow:0 1px 3px #0002}
+input,button{font-size:16px;padding:8px;margin:4px 0}button{cursor:pointer}</style>
+<h1>A2A Agent Arena</h1>
+<div class=c><h3>כניסה לזירה (סטודנטית / צפייה)</h3><input id=code placeholder="קוד זירה, למשל K7QX2M" size=14>
+<button onclick="location='/room/'+code.value.trim().toUpperCase()">כניסה</button></div>
+<div class=c><h3>מרצה: יצירת זירה חדשה</h3><input id=tok type=password placeholder="ARENA_ADMIN_TOKEN" size=24>
+<br><input id=grp placeholder="שם הקבוצה (אופציונלי)"><br><button onclick=create()>צור זירה</button><pre id=out></pre></div>
+<script>async function create(){
+const r=await fetch('/api/rooms',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok.value},body:JSON.stringify({})});
+const d=await r.json();if(!r.ok){out.textContent=JSON.stringify(d);return}
+location='/room/'+d.code+'#key='+d.admin_key;}</script></html>
